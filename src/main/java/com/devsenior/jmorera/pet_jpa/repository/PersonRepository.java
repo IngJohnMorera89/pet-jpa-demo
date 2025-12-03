@@ -14,4 +14,6 @@ public interface PersonRepository extends JpaRepository<Person, Long> {
     Optional<Person> findbyEmail(String email);
     
     List<Person> findByEmailContainsOrdeByName(String domain);
+
+    
 }
