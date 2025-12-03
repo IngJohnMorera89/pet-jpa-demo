@@ -2,6 +2,9 @@
 
 GET http:localhost:8080/api/people
 
+###
+GET http:localhost:8080/api/people/domain?domain=email.com
+
 
 ###post
 

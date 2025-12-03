@@ -82,6 +82,7 @@ public class Dog {
 
         public Long getIdOwner() {
             return idOwner;
+
         }
 
         public void setIdOwner(Long idOwner) {

@@ -3,9 +3,7 @@ package com.devsenior.jmorera.pet_jpa.controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-
 import com.devsenior.jmorera.pet_jpa.model.dto.PersonDto;
-import com.devsenior.jmorera.pet_jpa.model.entity.Person;
 import com.devsenior.jmorera.pet_jpa.service.PersonService;
 
 import java.util.List;
@@ -35,10 +33,9 @@ public class PersonController {
         return personservice.create(info);
     }
 
-
-    @GetMapping("domain") //localhost:8080/api/people/dmain?domain=gmail.com
-    public List<Person> getAllByEmailDomain(@RequestParam String domain) {
-        return PersonService.getEmailsByEmail(domain);
+    @GetMapping("domain") // localhost:8080/api/people/domain?domain=gmail.com
+    public List<PersonDto> getAllByEmailDomain(@RequestParam String domain) {
+        return personservice.getByEmailDomain(domain);
     }
 
 }

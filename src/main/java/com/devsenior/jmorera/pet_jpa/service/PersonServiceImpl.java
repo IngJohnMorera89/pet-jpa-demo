@@ -25,10 +25,18 @@ public class PersonServiceImpl implements PersonService {
 
     }
 
-    public PersonDto getById(Long id){
+    public PersonDto getById(Long id) {
         return personRepository.findById(id)
-            .map(this::toDto)
-            .orElseThrow(()-> new RuntimeException("No fue encontrada la persona"));
+                .map(this::toDto)
+                .orElseThrow(() -> new RuntimeException("No fue encontrada la persona"));
+    }
+
+    @Override
+    public List<PersonDto> getByEmailDomain(String domain) {
+
+        return personRepository.findByEmailContainsOrderByName(domain).stream()
+                .map(this::toDto)
+                .toList();
     }
 
     @Override
