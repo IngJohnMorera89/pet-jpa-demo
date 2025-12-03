@@ -1,0 +1,19 @@
+### 
+
+GET http:localhost:8080/api/people
+
+
+###post
+
+POST http:localhost:8080/api/people
+Content-Type: application/json
+
+{
+    "id": 8,
+    "name": "Valeria Saray",
+    "phone": "3142345845",
+    "email": "valeria@email.com",
+    "salary": 60000.0 
+
+
+}
